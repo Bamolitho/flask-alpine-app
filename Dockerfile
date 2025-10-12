@@ -18,7 +18,7 @@ WORKDIR $APP_HOME
 RUN apk add --no-cache gcc musl-dev linux-headers
 
 # Étape 6 — Copier les fichiers de dépendances
-COPY requirements.txt .
+COPY ./app/requirements.txt .
 
 # Étape 7 — Installer les dépendances Python
 RUN pip install --no-cache-dir -r requirements.txt
@@ -27,11 +27,11 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Étape 9 — Exposer le port Flask
-EXPOSE 8084
+EXPOSE 9005
 
 # Étape 10 — Utilisateur non-root (bonnes pratiques)
 RUN adduser -D appuser
 USER appuser
 
 # Étape 11 — Commande de lancement
-CMD ["python", "app.py"]
+CMD ["python", "app/app.py"]
